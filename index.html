@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elevate - Digital Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        /* Base Styles */
+        @import url('https://fonts.googleapis.com/css2?family=Audiowide&family=Bungee+Outline&family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Goldman:wght@400;700&family=Orbitron:wght@400..900&family=Poiret+One&family=Rationale&family=Rubik+Doodle+Shadow&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #000;
+            background-image: radial-gradient(circle at 50% -20%, #fff6f686 -83%, #b6b6b638 40%);
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            margin: 0;
+            overflow-x: hidden;
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+        }
+
+        body::-webkit-scrollbar {
+            display: none;
+        }
+
+        @font-face {
+            font-family: 'HealTheWeb';
+            src: url('HealTheWebA-Regular.otf') format('opentype');
+        }
+
+        /* Add this to your existing CSS */
+.mobile-menu-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 998;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.mobile-menu-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+/* Ensure mobile menu has proper z-index */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+    backdrop-filter: blur(10px);
+    z-index: 999; /* Ensure this is higher than overlay */
+    padding: 80px 30px 30px;
+    transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.5);
+    overflow-y: auto;
+}
+
+.mobile-menu.active {
+    right: 0;
+}
+
+
+/* Mobile Menu Styling */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.95);
+    border-left: 2px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    z-index: 999;
+    padding: 100px 30px;
+    transition: right 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.mobile-menu.active {
+    right: 0;
+}
+
+/* Nav Links inside mobile menu */
+.mobile-menu a {
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 2px;
+    padding-bottom: 5px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.mobile-menu a::after {
+    content: "";
+    position: absolute;
+    height: 2px;
+    width: 0;
+    bottom: 0;
+    left: 0;
+    background-color: #fff;
+    transition: width 0.3s ease;
+}
+
+.mobile-menu a:hover {
+    color: #00ffe0;  /* neon highlight */
+}
+
+.mobile-menu a:hover::after {
+    width: 100%;
+}
+.close-menu {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    font-size: 28px;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.close-menu:hover {
+    transform: rotate(90deg);
+    color: #00ffe0;
+}
+/* Mobile Menu Toggle Button */
+.mobile-menu-btn {
+    display: none;
+    position: fixed;
+    top: 18px;       /* aligned with navbar height */
+    right: 20px;     /* aligned with navbar padding */
+    font-size: 26px; /* slightly smaller for balance */
+    color: #fff;
+    z-index: 1000;
+    background: transparent;
+    padding: -10px 14px;  /* balanced padding */
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.mobile-menu-btn:hover {
+    background: rgba(0, 255, 224, 0.2); /* neon glow hover */
+    transform: scale(1.05);
+    color: #00ffe0;  /* highlight color */
+}
+
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo h1 {
+            font-family: 'Rubik Doodle Shadow', sans-serif;
+            font-size: 36px;
+            font-weight: 100;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .logo h1:hover {
+            color: #000;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+        }
+
+        .desktop-nav {
+            display: flex;
+            gap: 40px;
+        }
+
+        .desktop-nav a {
+            color: #fff;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            position: relative;
+            padding-bottom: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .desktop-nav a::after {
+            content: "";
+            position: absolute;
+            height: 2px;
+            width: 0;
+            bottom: 0;
+            left: 0;
+            background-color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .desktop-nav a:hover::after {
+            width: 100%;
+        }
+
+        .desktop-nav a:hover {
+            color: #000;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: -400px;
+            height:100%;
+            z-index: -1;
+        }
+
+        .slider img {
+            position: absolute;
+            width: -400px;
+            height: 100%;
+            object-fit: cover;
+            background-repeat: no-repeat;
+            background-size: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slider img.active {
+            opacity: 1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 1;
+        }
+
+        .main-headline {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 500;
+            font-family: 'HealTheWeb', cursive;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .tagline {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 100;
+            font-family: 'Bungee Outline', sans-serif;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .cta-button:hover {
+            background: white;
+            color: black;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'HealTheWeb', cursive;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 300;
+            margin-bottom: 60px;
+            color: transparent;
+            -webkit-text-stroke: 0.1rem white;
+            background-image: linear-gradient(#ffffff, #ffffff);
+            background-repeat: no-repeat;
+            -webkit-background-clip: text;
+            background-position: -106rem 0;
+            animation: animate 3.5s linear infinite;
+            animation-delay: 0.1;
+        }
+
+        @keyframes animate {
+            0%, 20%, 100% {
+                background-position: -106rem 0;
+            }
+            80%, 90% {
+                background-position: 0 0;
+            }
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+        .service-card:hover .service-icon {
+        transform: scale(1.2); /* Makes the icon bigger */
+        color: #00ffe0; /* Change this color to the desired color on hover */
+        }
+        /* Change icon color when hovering over a card */
+.service-card:hover .service-icon {
+    color: black;  /* Change icon color to black when hovered */
+}
+
+/* Change icon color when the card is clicked */
+.service-card.active .service-icon {
+    color: black;  /* Change icon color to black when clicked */
+}
+
+/* Optional: Reset the icon color back to its original state */
+.service-card .service-icon {
+    color: white;  /* Default color of the icon */
+}
+
+
+        .service-card:hover .service-icon {
+            transform: scale(1.2);
+            color: #000;
+        }
+
+        .service-title {
+            font-family: 'Rubik Doodle Shadow', sans-serif;
+            font-size: 24px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-title {
+            color: #000;
+        }
+
+        .service-description {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #ccc;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-description {
+            color: #fff;
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-content {
+            text-align: center;
+        }
+
+        .about-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+
+        .about-text span {
+            color: #fff;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .about-text span:hover {
+            color: #000;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Pricing Section - FIXED BUTTON ALIGNMENT */
+        .pricing {
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 40px 30px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            background: rgba(50, 50, 50, 0.7);
+            border-color: #fff;
+        }
+
+        .pricing-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover .pricing-title {
+            color: #000;
+        }
+
+        .pricing-features {
+            flex: 1;
+            margin-bottom: 30px;
+        }
+
+        .pricing-feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            color: #ccc;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover .pricing-feature {
+            color: #fff;
+        }
+
+        .pricing-feature i {
+            color: #ccc;
+            font-size: 20px;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover .pricing-feature i {
+            color: #000;
+        }
+
+        .pricing-price {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover .pricing-price {
+            color: #000;
+        }
+
+        .pricing-button {
+            color: #fff;
+            background: transparent;
+            border: 2px solid #fff;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 200px;
+            margin: 0 auto;
+        }
+
+        .pricing-button:hover {
+            background: #fff;
+            color: #000;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Team Section */
+        .team {
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-image {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .team-image:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .team-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+            filter: grayscale(1);
+        }
+
+        .team-image:hover img {
+            transform: scale(1.05);
+            filter: grayscale(0);
+        }
+
+        .team-name {
+            font-family: 'HealTheWeb', cursive;
+            font-size: 24px;
+            margin-bottom: 5px;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .team-member:hover .team-name {
+            color: #000;
+        }
+
+        .team-role {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            color: #ccc;
+            transition: all 0.3s ease;
+        }
+
+        .team-member:hover .team-role {
+            color: #fff;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .contact-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .contact-card:hover .contact-image img {
+            transform: scale(1.1);
+        }
+
+        .contact-content {
+            padding: 30px;
+        }
+
+        .contact-title {
+            font-family: 'HealTheWeb', cursive;
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover .contact-title {
+            color: #000;
+        }
+
+        .contact-description {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        .contact-description span {
+            color: #fff;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover .contact-description span {
+            color: #000;
+        }
+
+        /* Footer */
+        footer {
+            padding: 80px 20px 40px;
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-column {
+            padding: 20px;
+        }
+
+        .footer-logo {
+            margin-bottom: 20px;
+        }
+
+        .footer-logo h1 {
+            font-family: 'HealTheWeb', cursive;
+            font-size: 40px;
+            font-weight: 100;
+            color: #fff;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .footer-logo:hover h1 {
+            color: #000;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-logo p {
+            font-family: 'HealTheWeb', cursive;
+            font-size: 40px;
+            display: inline-block;
+            margin-left: 5px;
+            letter-spacing: 2px;
+            font-weight: 100;
+            transition: all 0.3s ease;
+        }
+
+        .footer-logo:hover p {
+            color: #000;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            color: #000;
+            background: #fff;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .footer-links h3 {
+            font-family: 'HealTheWeb', cursive;
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #fff;
+            letter-spacing: 1px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links:hover h3::after {
+            width: 100%;
+            background: #000;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            padding: 5px 0;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+            padding-left: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 60px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        /* Media Queries - IMPROVED MOBILE RESPONSIVENESS */
+        @media (min-width: 769px) {
+            .mobile-menu-btn, .mobile-menu, .mobile-menu-overlay {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .desktop-nav {
+                display: none;
+            }
+             
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .mobile-menu-overlay {
+                display: none;
+            }
+            
+            header {
+                padding: 15px 20px;
+            }
+            
+            .logo h1 {
+                font-size: 28px;
+            }
+            
+            .hero {
+                padding-top: 80px;
+                height: 100vh;
+            }
+            
+            .services, .about, .pricing, .team, .contact {
+                padding: 60px 20px;
+            }
+            
+            .about {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .service-card, .pricing-card, .team-member, .contact-card {
+                padding: 20px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 30px;
+            }
+            
+            .footer-social {
+                justify-content: center;
+            }
+            
+            /* Fix for hover effects on mobile */
+            .service-card:hover,
+            .pricing-card:hover,
+            .team-image:hover,
+            .contact-card:hover {
+                transform: none;
+            }
+            
+            .service-card:hover .service-icon,
+            .pricing-card:hover .pricing-title,
+            .pricing-card:hover .pricing-feature,
+            .pricing-card:hover .pricing-price,
+            .team-member:hover .team-name,
+            .team-member:hover .team-role,
+            .contact-card:hover .contact-title,
+            .contact-card:hover .contact-description span {
+                color: inherit;
+                transform: none;
+            }
+            
+            .service-card:hover .service-description,
+            .pricing-card:hover .pricing-feature {
+                color: #ccc;
+            }
+            
+            .pricing-card:hover {
+                background: rgba(255, 255, 255, 0.05);
+                border-color: rgba(255, 255, 255, 0.1);
+            }
+            
+            .team-image img {
+                filter: grayscale(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .services-grid, .pricing-grid, .team-grid, .contact-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-headline {
+                font-size: 2.2rem;
+            }
+            
+            .tagline {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+                margin-bottom: 40px;
+            }
+            
+            .service-title, .pricing-title, .contact-title {
+                font-size: 22px;
+            }
+            
+            .footer-logo h1, .footer-logo p {
+                font-size: 32px;
+            }
+            
+            .footer-content {
+                gap: 20px;
+            }
+            
+            .footer-column {
+                padding: 10px;
+            }
+            
+            .mobile-menu {
+                width: 100%;
+            }
+            
+            .pricing-button {
+                max-width: none;
+            }
+        }
+
+        /* Additional improvements for medium screens */
+        @media (max-width: 1024px) and (min-width: 769px) {
+            .services-grid, .pricing-grid, .team-grid, .contact-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay"></div>
+    <div class="mobile-menu">
+        <i class="ri-close-line close-menu"></i>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#team">Our Team</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <h1>Elevate</h1>
+        </div>
+        <nav class="desktop-nav">
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#team">Our Team</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <div class="mobile-menu-btn">
+            <i class="ri-menu-line"></i>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="slider">
+            <img src="https://ik.imagekit.io/yrpp2zi5o/images/pexels-pixabay-270408.jpg?updatedAt=1759147998267" class="active">
+            <img src="https://images.pexels.com/photos/6424586/pexels-photo-6424586.jpeg" alt="">
+            <img src="https://www.konvision.com/data/upload/ueditor/20201116/5fb1e3b581db6.jpg" alt="">
+            <img src="https://images.pexels.com/photos/2653362/pexels-photo-2653362.jpeg">
+            <img src="https://images.pexels.com/photos/374560/pexels-photo-374560.jpeg">
+            <img src="https://images.pexels.com/photos/2678468/pexels-photo-2678468.jpeg">
+            <img src="https://images.pexels.com/photos/16592498/pexels-photo-16592498.jpeg">
+        </div>
+        <div class="hero-content">
+            <h1 class="main-headline">The Elevate Town</h1>
+            <p class="tagline">In Search of Innovation</p>
+            <a href="#contact" class="cta-button">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title">Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fa-brands fa-internet-explorer"></i>
+                </div>
+                <h3 class="service-title">Website Design</h3>
+                <p class="service-description">Custom, responsive website designs that captivate your audience and drive engagement.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="ri-reactjs-line"></i>
+                </div>
+                <h3 class="service-title">React Mern Stack</h3>
+                <p class="service-description">Full-stack development using modern technologies like React, Node.js, and MongoDB.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="ri-speed-up-line"></i>
+                </div>
+                <h3 class="service-title">Speed Optimization</h3>
+                <p class="service-description">Boost your website performance with our comprehensive speed optimization services.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fa-brands fa-modx"></i>
+                </div>
+                <h3 class="service-title">Modern Templates</h3>
+                <p class="service-description">Contemporary, responsive templates that elevate your online presence instantly.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <p class="about-text">
+                Welcome to <span>Elevate</span> your one-stop solution for<br>
+                cutting-edge digital <span>services</span>. We specialize in<br>
+                web design, website redesign, speed optimization<br>
+                and <span>modern</span>, responsive templates that elevate<br>
+                your online presence. Whether <span>you're</span> a startup or<br>
+                established business, we craft <span>custom</span> solutions.<br>
+                <span>Contact us</span> today to transform your digital vision.<br>
+                <span>Elevate - Where Ideas Take Flight</span>.
+            </p>
+        </div>
+        <div class="about-image">
+            <img src="https://images.pexels.com/photos/20733081/pexels-photo-20733081.jpeg" alt="About Elevate">
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <h2 class="section-title">Pricing</h2>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3 class="pricing-title">Silver</h3>
+                <div class="pricing-features">
+                    <div class="pricing-feature">
+                        <i class="ri-checkbox-circle-line"></i>
+                        <span>Clean designs for small projects</span>
+                    </div>
+                    <div class="pricing-feature">
+                        <i class="ri-checkbox-circle-line"></i>
+                        <span>Perfect start for new brands</span>
+                    </div>
+                    <div class="pricing-feature">
+                        <i class="ri-checkbox-circle-line"></i>
+                        <span>Great value, quick turnaround</span>
+                    </div>
+                </div>
+                <div class="pricing-price">$30.00</div>
+                <button class="pricing-button">Buy Now</button>
+            </div>
+            <div class="pricing-card">
+                <h3 class="pricing-title">Gold</h3>
+                <div class="pricing-features">
+                    <div class="pricing-feature">
+                        <i class="ri-checkbox-circle-line"></i>
+                        <span>Personalized layouts for engagement</span>
+                    </div>
+                    <div class="pricing-feature">
+                        <i class="ri-checkbox-circle-line"></i>
+                        <span>Priority edits and faster delivery</span>
+                    </div>
+                    <div class="pricing-feature">
+                        <i class="ri-checkbox-circle-line"></i>
+                        <span>Enhanced redesign with full polish</span>
+                    </div>
+                </div>
+                <div class="pricing-price">$60.00</div>
+                <button class="pricing-button">Buy Now</button>
+            </div>
+            <div class="pricing-card">
+                <h3 class="pricing-title">Diamond</h3>
+                <div class="pricing-features">
+                    <div class="pricing-feature">
+                        <i class="ri-checkbox-circle-line"></i>
+                        <span>Premium designs with full strategy</span>
+                    </div>
+                    <div class="pricing-feature">
+                        <i class="ri-checkbox-circle-line"></i>
+                        <span>High-converting modern visual layout</span>
+                    </div>
+                    <div class="pricing-feature">
+                        <i class="ri-checkbox-circle-line"></i>
+                        <span>Unlimited changes with expert focus</span>
+                    </div>
+                </div>
+                <div class="pricing-price">$90.00</div>
+                <button class="pricing-button">Buy Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="team">
+        <h2 class="section-title">Our Team</h2>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="team-image">
+                    <img src="https://images.pexels.com/photos/18453512/pexels-photo-18453512.jpeg" alt="Aditya Roy">
+                </div>
+                <h3 class="team-name">Aditya Roy</h3>
+                <p class="team-role">Managing Director</p>
+            </div>
+            <div class="team-member">
+                <div class="team-image">
+                    <img src="https://images.pexels.com/photos/28761952/pexels-photo-28761952.jpeg" alt="Aria Winslow">
+                </div>
+                <h3 class="team-name">Aria Winslow</h3>
+                <p class="team-role">Executive Director</p>
+            </div>
+            <div class="team-member">
+                <div class="team-image">
+                    <img src="https://images.pexels.com/photos/29080971/pexels-photo-29080971.jpeg" alt="Michel Carter">
+                </div>
+                <h3 class="team-name">Michel Carter</h3>
+                <p class="team-role">Chairman</p>
+            </div>
+            <div class="team-member">
+                <div class="team-image">
+                    <img src="https://images.pexels.com/photos/27691941/pexels-photo-27691941.jpeg" alt="Jacob Fraser">
+                </div>
+                <h3 class="team-name">Jacob Fraser</h3>
+                <p class="team-role">Founder</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="contact-cards">
+            <div class="contact-card">
+                <div class="contact-image">
+                    <img src="https://images.pexels.com/photos/4050389/pexels-photo-4050389.jpeg" alt="Email">
+                </div>
+                <div class="contact-content">
+                    <h3 class="contact-title">Email</h3>
+                    <p class="contact-description">
+                        Have a project in <span>mind</span>? Let's connect and create <span>magic</span>. 
+                        Reach us at <span>elevate03@gmail.com</span> – we're always <span>open</span> to new ideas.
+                    </p>
+                </div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-image">
+                    <img src="https://images.pexels.com/photos/5453812/pexels-photo-5453812.jpeg" alt="Contact">
+                </div>
+                <div class="contact-content">
+                    <h3 class="contact-title">Phone</h3>
+                    <p class="contact-description">
+                        Let's turn ideas into <span>reality</span>. <span>Call or text</span> anytime at 
+                        <span>+43 23-555-0199</span> – we're ready to collaborate and create something amazing!
+                    </p>
+                </div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-image">
+                    <img src="https://images.pexels.com/photos/7568294/pexels-photo-7568294.jpeg" alt="Social Platforms">
+                </div>
+                <div class="contact-content">
+                    <h3 class="contact-title">Social Platforms</h3>
+                    <p class="contact-description">
+                        Stay connected and inspired! <span>Follow</span> us on all platforms for <span>updates</span>, 
+                        creativity, and behind-the-scenes <span>content</span> you'll love.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <div class="footer-logo">
+                    <p>Elevate</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-solid fa-envelope"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                </div>
+            </div>
+            <div class="footer-column footer-links">
+                <h3>Explore</h3>
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#team">Our Team</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-column footer-links">
+                <h3>Our Clients</h3>
+                <a href="https://www.amazon.com/">Amazon</a>
+                <a href="https://www.microsoft.com/">Microsoft</a>
+                <a href="https://www.tatamotors.com/">Tata Motors</a>
+            </div>
+            <div class="footer-column footer-links">
+                <h3>Contact Us</h3>
+                <a href="tel:+919845437812">+91 98454 37812</a>
+                <a href="tel:+917512456842">+91 75124 56842</a>
+                <a href="mailto:elevate03@gmail.com">elevate03@gmail.com</a>
+                <a href="#">Elevate.com</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Elevate. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+<script>
+    // Mobile Menu Toggle - FIXED
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const mobileMenu = document.querySelector('.mobile-menu');
+    const mobileMenuOverlay = document.querySelector('.mobile-menu-overlay');
+    const closeMenu = document.querySelector('.close-menu');
+
+    // Debug logging to check if elements are found
+    console.log('Mobile Menu Elements:', {
+        mobileMenuBtn,
+        mobileMenu,
+        mobileMenuOverlay,
+        closeMenu
+    });
+
+    function openMobileMenu() {
+        console.log('Opening menu');
+        mobileMenu.classList.add('active');
+        mobileMenuOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileMenu() {
+        console.log('Closing menu');
+        mobileMenu.classList.remove('active');
+        mobileMenuOverlay.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+
+    // Add event listeners
+    if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        console.log('Menu button event listener added');
+    }
+    
+    if (closeMenu) {
+        closeMenu.addEventListener('click', closeMobileMenu);
+        console.log('Close button event listener added');
+    }
+    
+    if (mobileMenuOverlay) {
+        mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+        console.log('Overlay event listener added');
+    }
+
+    // Close mobile menu when clicking on a menu item
+    const mobileMenuLinks = document.querySelectorAll('.mobile-menu a');
+    mobileMenuLinks.forEach(item => {
+        item.addEventListener('click', closeMobileMenu);
+    });
+    console.log('Menu links event listeners added:', mobileMenuLinks.length);
+
+    // Close menu when window is resized to desktop size
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 768) {
+            closeMobileMenu();
+        }
+    });
+
+    // Rest of your existing JavaScript code...
+    const slides = document.querySelectorAll('.slider img');
+    let currentSlide = 0;
+
+    function showNextSlide() {
+        if (slides.length > 0) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+    }
+
+    if (slides.length > 0) {
+        setInterval(showNextSlide, 1500);
+    }
+
+    // Smooth Scrolling for Anchor Links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const targetId = this.getAttribute('href');
+            if(targetId === '#') return;
+            
+            const targetElement = document.querySelector(targetId);
+            if(targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // Add scroll animation for elements
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Observe elements for animation
+    document.querySelectorAll('.service-card, .pricing-card, .team-member, .contact-card').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        observer.observe(el);
+    });
+
+    // Select all the service cards
+const serviceCards = document.querySelectorAll('.service-card');
+
+// Add event listener to each service card
+serviceCards.forEach(card => {
+    card.addEventListener('click', function() {
+        // Remove 'active' class from all cards
+        serviceCards.forEach(item => item.classList.remove('active'));
+        
+        // Add 'active' class to the clicked card
+        this.classList.add('active');
+    });
+
+    // Add hover effect to change icon color to black on hover
+    card.addEventListener('mouseover', function() {
+        this.querySelector('.service-icon').style.color = 'black';
+    });
+
+    card.addEventListener('mouseout', function() {
+        // Reset icon color when hover ends
+        if (!this.classList.contains('active')) {
+            this.querySelector('.service-icon').style.color = 'white';  // Default color
+        }
+    });
+});
+
+</script>    
+</body>
+</html>
